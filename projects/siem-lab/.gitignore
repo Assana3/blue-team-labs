@@ -1,0 +1,9 @@
+.env
+*.pem
+*.key
+wazuh/**/certs/
+wazuh/**/wazuh_indexer_ssl_certs/
+wazuh/**/internal_users.yml
+wazuh/**/wazuh.yml
+*.log
+*.pcap

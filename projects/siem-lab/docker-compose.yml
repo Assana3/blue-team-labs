@@ -1,0 +1,40 @@
+name: siem-lab
+
+x-target: &target
+  build: ./docker/target
+  cap_add: [NET_ADMIN]
+
+services:
+  router:
+    build: ./docker/attacker
+    command: sleep infinity
+    sysctls: { net.ipv4.ip_forward: 1 }
+    networks:
+      attack_net: { ipv4_address: 172.30.10.254 }
+      target_net: { ipv4_address: 172.30.20.254 }
+
+  attacker:
+    build: ./docker/attacker
+    cap_add: [NET_ADMIN]
+    networks:
+      attack_net: { ipv4_address: 172.30.10.10 }
+
+  web:
+    <<: *target
+    networks:
+      target_net: { ipv4_address: 172.30.20.10 }
+      supervision_net:
+
+  ssh:
+    <<: *target
+    networks:
+      target_net: { ipv4_address: 172.30.20.11 }
+      supervision_net:
+
+networks:
+  attack_net:
+    ipam: { config: [{ subnet: 172.30.10.0/24 }] }
+  target_net:
+    ipam: { config: [{ subnet: 172.30.20.0/24 }] }
+  supervision_net:
+    ipam: { config: [{ subnet: 172.30.30.0/24 }] }
