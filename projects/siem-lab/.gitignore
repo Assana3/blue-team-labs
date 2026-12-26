@@ -7,3 +7,4 @@ wazuh/**/internal_users.yml
 wazuh/**/wazuh.yml
 *.log
 *.pcap
+wazuh/single-node/

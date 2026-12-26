@@ -1,0 +1,12 @@
+services:
+  wazuh.manager:
+    ports: !override ["127.0.0.1:55000:55000"]
+  wazuh.indexer:
+    ports: !override ["127.0.0.1:9200:9200"]
+  wazuh.dashboard:
+    ports: !override ["127.0.0.1:443:5601"]
+
+networks:
+  default:
+    name: siem-lab_supervision_net
+    external: true
