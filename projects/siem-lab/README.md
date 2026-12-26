@@ -18,6 +18,6 @@ flowchart LR
 
 ## État d'avancement
 - [x] Réseaux et cibles
-- [ ] Wazuh
+- [x] Wazuh
 - [ ] Agents
 - [ ] Attaques et règles personnalisées
