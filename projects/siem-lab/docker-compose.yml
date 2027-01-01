@@ -1,6 +1,8 @@
 name: siem-lab
 
 x-target: &target
+  environment:
+    WAZUH_MANAGER: wazuh.manager
   build: ./docker/target
   cap_add: [NET_ADMIN]
 
@@ -18,18 +20,24 @@ services:
     cap_add: [NET_ADMIN]
     networks:
       attack_net: { ipv4_address: 172.30.10.10 }
+    volumes:
+      - ./attacks:/attacks
 
   web:
     <<: *target
     networks:
       target_net: { ipv4_address: 172.30.20.10 }
       supervision_net:
+    volumes:
+      - web_etc:/var/ossec/etc
 
   ssh:
     <<: *target
     networks:
       target_net: { ipv4_address: 172.30.20.11 }
       supervision_net:
+    volumes:
+      - ssh_etc:/var/ossec/etc
 
 networks:
   attack_net:
@@ -38,3 +46,7 @@ networks:
     ipam: { config: [{ subnet: 172.30.20.0/24 }] }
   supervision_net:
     ipam: { config: [{ subnet: 172.30.30.0/24 }] }
+
+volumes:
+  web_etc:
+  ssh_etc:

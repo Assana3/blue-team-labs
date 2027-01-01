@@ -1,0 +1,9 @@
+<!-- Règle personnalisée pour le labo Blue Team -->
+<!-- Enfant de 40112 (la règle qui GAGNE sur le log "Accepted password") -->
+<group name="custom, labo, ssh, brute_force,">
+  <rule id="100001" level="12">
+    <if_sid>40112</if_sid>
+    <match>weakuser</match>
+    <description>ALERTE CRITIQUE: Connexion SSH reussie avec le compte de test (weakuser) apres force brute.</description>
+  </rule>
+</group>
